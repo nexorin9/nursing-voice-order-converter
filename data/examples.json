@@ -1,0 +1,159 @@
+{
+  "examples": [
+    {
+      "input": "14床测血压，偏高，通知医生",
+      "expected": {
+        "bedNo": "14",
+        "operations": [
+          {
+            "type": "measure_bp",
+            "parameters": [
+              { "name": "血压", "value": "偏高", "unit": "mmHg", "status": "abnormal_high" }
+            ],
+            "notifyDoctor": "notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "3床测体温，正常",
+      "expected": {
+        "bedNo": "3",
+        "operations": [
+          {
+            "type": "measure_temp",
+            "parameters": [
+              { "name": "体温", "value": "正常", "unit": "℃", "status": "normal" }
+            ],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "7床测脉搏，稍快",
+      "expected": {
+        "bedNo": "7",
+        "operations": [
+          {
+            "type": "measure_pulse",
+            "parameters": [
+              { "name": "脉搏", "value": "偏高", "unit": "次/分", "status": "abnormal_high" }
+            ],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "8床观察，不需要通知医生",
+      "expected": {
+        "bedNo": "8",
+        "operations": [
+          {
+            "type": "observe",
+            "parameters": [],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "5床翻身",
+      "expected": {
+        "bedNo": "5",
+        "operations": [
+          {
+            "type": "change_position",
+            "parameters": [],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "12床测血氧，偏低，通知医生",
+      "expected": {
+        "bedNo": "12",
+        "operations": [
+          {
+            "type": "measure_spo2",
+            "parameters": [
+              { "name": "血氧", "value": "偏低", "unit": "%", "status": "abnormal_low" }
+            ],
+            "notifyDoctor": "notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "9床记录出入量",
+      "expected": {
+        "bedNo": "9",
+        "operations": [
+          {
+            "type": "intake_output",
+            "parameters": [],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "15床测血糖，正常，不用通知",
+      "expected": {
+        "bedNo": "15",
+        "operations": [
+          {
+            "type": "measure_bg",
+            "parameters": [
+              { "name": "血糖", "value": "正常", "unit": "mmol/L", "status": "normal" }
+            ],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "6床氧气治疗",
+      "expected": {
+        "bedNo": "6",
+        "operations": [
+          {
+            "type": "oxygen_therapy",
+            "parameters": [],
+            "notifyDoctor": "no_notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    },
+    {
+      "input": "2床测血压、体温，通知医生",
+      "expected": {
+        "bedNo": "2",
+        "operations": [
+          {
+            "type": "measure_bp",
+            "parameters": [],
+            "notifyDoctor": "notify"
+          },
+          {
+            "type": "measure_temp",
+            "parameters": [],
+            "notifyDoctor": "notify"
+          }
+        ],
+        "status": "pending_confirm"
+      }
+    }
+  ]
+}
